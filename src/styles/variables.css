@@ -1,0 +1,325 @@
+/* ═══════════════════════════════════════════════════════════════
+   VitaLink Design System — CSS Custom Properties & Keyframes
+   Premium dark-first design with glassmorphism & animated accents
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shared Base Layouts */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Shadow & Glass — deeper, more layered */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --sidebar-width: 260px;
+
+  /* Animated Gradient Angles — driven by @property or keyframes */
+  --gradient-angle: 135deg;
+  --gradient-pos: 50%;
+  --shimmer-offset: -100%;
+
+  /* Animated gradient palette stops */
+  --gradient-primary: linear-gradient(var(--gradient-angle), hsl(173, 85%, 45%), hsl(162, 90%, 38%), hsl(148, 80%, 46%));
+  --gradient-mental: linear-gradient(var(--gradient-angle), hsl(262, 85%, 68%), hsl(240, 80%, 62%), hsl(173, 85%, 45%));
+  --gradient-danger: linear-gradient(var(--gradient-angle), hsl(343, 88%, 56%), hsl(350, 90%, 48%), hsl(15, 95%, 55%));
+  --gradient-warning: linear-gradient(var(--gradient-angle), hsl(35, 95%, 50%), hsl(25, 90%, 52%), hsl(45, 95%, 55%));
+  --gradient-mesh: radial-gradient(ellipse at 20% 0%, rgba(13, 148, 136, 0.18) 0%, transparent 50%),
+                   radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+                   radial-gradient(ellipse at 50% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+}
+
+/* ─── Dark Mode (Default) ─── */
+[data-theme="dark"], :root:not([data-theme="light"]) {
+  --bg-primary: #080c14;
+  --bg-secondary: #0f1524;
+  --bg-card: rgba(17, 25, 40, 0.72);
+  --bg-card-hover: rgba(25, 37, 58, 0.88);
+  --bg-input: rgba(30, 41, 59, 0.55);
+  --border-color: rgba(255, 255, 255, 0.07);
+  --border-color-hover: rgba(255, 255, 255, 0.16);
+
+  /* Text colors */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #0f172a;
+
+  /* Core brand colors */
+  --color-primary: hsl(173, 85%, 45%);       /* Vital Teal */
+  --color-primary-rgb: 13, 148, 136;
+  --color-primary-hover: hsl(173, 90%, 38%);
+
+  --color-success: hsl(148, 80%, 46%);       /* Adherence Emerald */
+  --color-success-rgb: 16, 185, 129;
+
+  --color-mental: hsl(262, 85%, 68%);        /* Wellness Violet */
+  --color-mental-rgb: 168, 85, 247;
+
+  --color-warning: hsl(35, 95%, 50%);        /* Caregiver Amber */
+  --color-warning-rgb: 245, 158, 11;
+
+  --color-danger: hsl(343, 88%, 56%);        /* Alarm Rose */
+  --color-danger-rgb: 244, 63, 94;
+
+  /* Multi-layered glow shadows */
+  --glass-effect: saturate(200%) blur(20px);
+  --glow-primary: 0 0 20px rgba(13, 148, 136, 0.3), 0 0 60px rgba(13, 148, 136, 0.1);
+  --glow-success: 0 0 20px rgba(16, 185, 129, 0.3), 0 0 60px rgba(16, 185, 129, 0.1);
+  --glow-mental: 0 0 20px rgba(168, 85, 247, 0.3), 0 0 60px rgba(168, 85, 247, 0.1);
+  --glow-warning: 0 0 20px rgba(245, 158, 11, 0.3), 0 0 60px rgba(245, 158, 11, 0.1);
+}
+
+/* ─── Light Mode ─── */
+[data-theme="light"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  --bg-input: rgba(241, 245, 249, 0.8);
+  --border-color: rgba(0, 0, 0, 0.07);
+  --border-color-hover: rgba(0, 0, 0, 0.14);
+
+  /* Text colors */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Core brand colors */
+  --color-primary: hsl(173, 85%, 38%);
+  --color-primary-rgb: 13, 148, 136;
+  --color-primary-hover: hsl(173, 90%, 30%);
+
+  --color-success: hsl(148, 75%, 38%);
+  --color-success-rgb: 16, 185, 129;
+
+  --color-mental: hsl(262, 75%, 58%);
+  --color-mental-rgb: 168, 85, 247;
+
+  --color-warning: hsl(35, 90%, 42%);
+  --color-warning-rgb: 245, 158, 11;
+
+  --color-danger: hsl(343, 85%, 48%);
+  --color-danger-rgb: 244, 63, 94;
+
+  /* Glowing shadows — softer for light mode */
+  --glass-effect: saturate(140%) blur(14px);
+  --glow-primary: 0 0 20px rgba(13, 148, 136, 0.1), 0 0 40px rgba(13, 148, 136, 0.05);
+  --glow-success: 0 0 20px rgba(16, 185, 129, 0.1), 0 0 40px rgba(16, 185, 129, 0.05);
+  --glow-mental: 0 0 20px rgba(168, 85, 247, 0.1), 0 0 40px rgba(168, 85, 247, 0.05);
+  --glow-warning: 0 0 20px rgba(245, 158, 11, 0.1), 0 0 40px rgba(245, 158, 11, 0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   KEYFRAME ANIMATIONS — Shared across the entire design system
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Gradient Rotation ── */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes gradientRotate {
+  0%   { --gradient-angle: 0deg; }
+  100% { --gradient-angle: 360deg; }
+}
+
+/* ── Pulse / Glow ── */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes pulseRing {
+  0%   { transform: scale(0.95); opacity: 0.7; }
+  50%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.7; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(var(--color-primary-rgb), 0.2); }
+  50%      { box-shadow: 0 0 30px rgba(var(--color-primary-rgb), 0.45), 0 0 60px rgba(var(--color-primary-rgb), 0.15); }
+}
+
+@keyframes iconGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px currentColor); }
+  50%      { filter: drop-shadow(0 0 12px currentColor) drop-shadow(0 0 24px currentColor); }
+}
+
+/* ── Float / Drift ── */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes floatXY {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(8px, -10px); }
+  50%      { transform: translate(-4px, -18px); }
+  75%      { transform: translate(-10px, -6px); }
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  33%      { transform: translate(20px, -30px) scale(1.1); opacity: 0.7; }
+  66%      { transform: translate(-15px, -15px) scale(0.95); opacity: 0.4; }
+}
+
+@keyframes orbDrift {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(30px, -20px) rotate(90deg); }
+  50%  { transform: translate(-10px, -40px) rotate(180deg); }
+  75%  { transform: translate(-30px, -10px) rotate(270deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* ── Shimmer ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes shimmerSlide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ── Entrance Animations (staggered) ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.8); }
+  70%  { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Border Gradient Rotation (conic) ── */
+@keyframes borderGradientSpin {
+  0%   { --gradient-angle: 0deg; }
+  100% { --gradient-angle: 360deg; }
+}
+
+/* ── Progress Ring ── */
+@keyframes progressFill {
+  from { stroke-dashoffset: var(--progress-circumference, 283); }
+  to   { stroke-dashoffset: var(--progress-offset, 0); }
+}
+
+@keyframes progressPulse {
+  0%, 100% { filter: drop-shadow(0 0 3px currentColor); }
+  50%      { filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor); }
+}
+
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Breathing (multi-layer, smoother) ── */
+@keyframes inhaleInner {
+  0%   { transform: scale(1); filter: brightness(1); }
+  100% { transform: scale(1.6); filter: brightness(1.15); }
+}
+@keyframes inhaleOuter {
+  0%   { transform: scale(1); background: rgba(var(--color-mental-rgb), 0.08); box-shadow: 0 0 20px rgba(var(--color-mental-rgb), 0.15); }
+  100% { transform: scale(1.35); background: rgba(var(--color-mental-rgb), 0.2); box-shadow: 0 0 50px rgba(var(--color-mental-rgb), 0.35), 0 0 100px rgba(var(--color-mental-rgb), 0.1); }
+}
+@keyframes exhaleInner {
+  0%   { transform: scale(1.6); filter: brightness(1.15); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+@keyframes exhaleOuter {
+  0%   { transform: scale(1.35); background: rgba(var(--color-mental-rgb), 0.2); box-shadow: 0 0 50px rgba(var(--color-mental-rgb), 0.35); }
+  100% { transform: scale(1); background: rgba(var(--color-mental-rgb), 0.08); box-shadow: 0 0 20px rgba(var(--color-mental-rgb), 0.15); }
+}
+
+/* ── Ripple ── */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* ── Rotate ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Mesh background animation ── */
+@keyframes meshMove1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(5%, -8%) scale(1.1); }
+  66%      { transform: translate(-3%, 5%) scale(0.95); }
+}
+
+@keyframes meshMove2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(-6%, 4%) scale(1.05); }
+  66%      { transform: translate(4%, -6%) scale(1.1); }
+}
+
+@keyframes meshMove3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(3%, 6%) scale(1.08); }
+}
+
+/* ── Particle drift for landing ── */
+@keyframes particleDrift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+  25%      { transform: translate(15px, -25px); opacity: 0.7; }
+  50%      { transform: translate(-10px, -50px); opacity: 0.4; }
+  75%      { transform: translate(20px, -35px); opacity: 0.6; }
+}
+
+@keyframes particleFadeIn {
+  0%   { opacity: 0; }
+  50%  { opacity: 0.6; }
+  100% { opacity: 0; }
+}
